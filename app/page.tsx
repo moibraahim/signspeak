@@ -15,7 +15,7 @@ export default function Home() {
   const apiKey = process.env.NEXT_PUBLIC_GEMINI_API_KEY ?? '';
   const [voice, setVoice] = useState('');
   const [rate, setRate] = useState(1);
-  const [model, setModel] = useState('gemini-2.0-flash');
+  const [model, setModel] = useState('gemini-2.5-flash');
   const [busy, setBusy] = useState(false);
   const [text, setText] = useState<string | null>(null);
   const [history, setHistory] = useState<string[]>([]);

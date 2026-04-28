@@ -26,6 +26,11 @@ export const storage = {
     return Number.isFinite(n) ? n : 1;
   },
   setRate: (v: number) => set(KEYS.rate, String(v)),
-  getModel: () => get(KEYS.model) ?? 'gemini-2.0-flash',
+  getModel: () => {
+    const stored = get(KEYS.model);
+    const deprecated = ['gemini-2.0-flash', 'gemini-1.5-flash'];
+    if (!stored || deprecated.includes(stored)) return 'gemini-2.5-flash';
+    return stored;
+  },
   setModel: (v: string) => set(KEYS.model, v),
 };

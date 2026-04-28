@@ -18,7 +18,7 @@ type GeminiResponse = {
 export async function translateSign(
   frames: string[],
   apiKey: string,
-  model = 'gemini-2.0-flash',
+  model = 'gemini-2.5-flash',
 ): Promise<string> {
   if (!apiKey) throw new GeminiError('No API key set');
   if (frames.length === 0) throw new GeminiError('No frames to send');

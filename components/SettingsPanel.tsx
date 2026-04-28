@@ -20,7 +20,7 @@ export function SettingsPanel({
 }: Props) {
   const [voice, setVoice] = useState('');
   const [rate, setRate] = useState(1);
-  const [model, setModel] = useState('gemini-2.0-flash');
+  const [model, setModel] = useState('gemini-2.5-flash');
   const [voices, setVoices] = useState<SpeechSynthesisVoice[]>([]);
 
   useEffect(() => {
@@ -98,9 +98,9 @@ export function SettingsPanel({
             }}
             className="mt-1 w-full px-3 py-2 bg-zinc-800 text-white rounded-lg border border-zinc-700 outline-none"
           >
-            <option value="gemini-2.0-flash">gemini-2.0-flash (default)</option>
-            <option value="gemini-2.5-flash">gemini-2.5-flash</option>
-            <option value="gemini-1.5-flash">gemini-1.5-flash</option>
+            <option value="gemini-2.5-flash">gemini-2.5-flash (default)</option>
+            <option value="gemini-2.5-pro">gemini-2.5-pro (slower, smarter)</option>
+            <option value="gemini-flash-latest">gemini-flash-latest</option>
           </select>
         </label>
 
