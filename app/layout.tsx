@@ -1,9 +1,16 @@
 import './globals.css';
 import type { Metadata } from 'next';
+import { Tajawal } from 'next/font/google';
+
+const tajawal = Tajawal({
+  subsets: ['arabic', 'latin'],
+  weight: ['400', '500', '700', '800'],
+  display: 'swap',
+});
 
 export const metadata: Metadata = {
-  title: 'SignSpeak',
-  description: 'AI sign-language translator',
+  title: 'إشارة | مترجم لغة الإشارة',
+  description: 'مترجم لغة الإشارة بالذكاء الاصطناعي — لأصحاب الهمم',
 };
 
 export default function RootLayout({
@@ -12,7 +19,7 @@ export default function RootLayout({
   children: React.ReactNode;
 }) {
   return (
-    <html lang="en">
+    <html lang="ar" dir="rtl" className={tajawal.className}>
       <body className="antialiased">{children}</body>
     </html>
   );

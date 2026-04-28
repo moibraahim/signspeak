@@ -1,4 +1,8 @@
-const PROMPT = `You are a sign language interpreter. The following frames are sequential snapshots from a webcam, captured over about 2 seconds, of a person making a sign-language gesture. Identify the most likely sign or short phrase being communicated. Reply with ONLY the translated word or short phrase in plain English — no explanation, no quotation marks, no preamble. If you genuinely cannot tell, reply with a single question mark.`;
+const PROMPT = `أنت مترجم لغة الإشارة. الصور التالية هي لقطات متتالية من كاميرا الويب، التُقطت خلال حوالي ثانيتين، لشخص يقوم بإيماءة بلغة الإشارة. حدد الإشارة أو العبارة القصيرة الأكثر احتمالًا التي يحاول إيصالها.
+
+أجب فقط بالكلمة أو العبارة القصيرة باللغة العربية — بدون شرح، بدون علامات اقتباس، بدون مقدمات. إذا لم تستطع التعرف على الإشارة بثقة، أجب بعلامة استفهام واحدة فقط: ؟
+
+أمثلة على الإجابات الصحيحة: مرحبًا، شكرًا، نعم، لا، أحبك، السلام عليكم، توقف، تعال.`;
 
 export class GeminiError extends Error {
   status?: number;
@@ -20,8 +24,8 @@ export async function translateSign(
   apiKey: string,
   model = 'gemini-2.5-flash',
 ): Promise<string> {
-  if (!apiKey) throw new GeminiError('No API key set');
-  if (frames.length === 0) throw new GeminiError('No frames to send');
+  if (!apiKey) throw new GeminiError('لم يتم ضبط مفتاح API');
+  if (frames.length === 0) throw new GeminiError('لا توجد صور للإرسال');
 
   const url = `https://generativelanguage.googleapis.com/v1beta/models/${encodeURIComponent(
     model,
@@ -34,7 +38,7 @@ export async function translateSign(
 
   const body = {
     contents: [{ parts }],
-    generationConfig: { temperature: 0.2, maxOutputTokens: 30 },
+    generationConfig: { temperature: 0.2, maxOutputTokens: 40 },
   };
 
   let res: Response;
@@ -45,23 +49,23 @@ export async function translateSign(
       body: JSON.stringify(body),
     });
   } catch {
-    throw new GeminiError("Can't reach Gemini — check your internet");
+    throw new GeminiError('تعذّر الوصول إلى Gemini — تحقق من الإنترنت');
   }
 
   if (res.status === 401 || res.status === 403) {
     throw new GeminiError(
-      'API key looks invalid — check it in settings',
+      'مفتاح API غير صالح — تحقق من ملف .env.local',
       res.status,
     );
   }
   if (res.status === 429) {
     throw new GeminiError(
-      "Slow down a bit — Gemini's free tier hit a limit",
+      'تمهّل قليلًا — تجاوزت الطبقة المجانية لـ Gemini',
       res.status,
     );
   }
   if (!res.ok) {
-    throw new GeminiError(`Gemini error (${res.status})`, res.status);
+    throw new GeminiError(`خطأ من Gemini (${res.status})`, res.status);
   }
 
   const json = (await res.json()) as GeminiResponse;

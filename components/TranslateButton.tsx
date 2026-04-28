@@ -32,9 +32,9 @@ export function TranslateButton({ onTrigger, disabled, busy }: Props) {
     <button
       onClick={onTrigger}
       disabled={disabled || busy}
-      className="px-10 py-5 rounded-full text-xl font-semibold bg-emerald-500 text-black hover:bg-emerald-400 disabled:bg-zinc-800 disabled:text-zinc-500 transition-colors shadow-lg"
+      className="px-12 py-5 rounded-full text-xl font-bold bg-[#00843D] text-white hover:bg-[#00A350] disabled:bg-zinc-800 disabled:text-zinc-500 transition-all shadow-lg hover:shadow-[0_0_24px_rgba(0,163,80,0.4)] active:scale-95"
     >
-      {busy ? 'Translating…' : 'Translate Sign  (Space)'}
+      {busy ? '...جاري الترجمة' : 'ترجم الإشارة (مسافة)'}
     </button>
   );
 }

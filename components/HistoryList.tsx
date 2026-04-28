@@ -8,7 +8,7 @@ type Props = {
 export function HistoryList({ items, onReplay }: Props) {
   if (items.length === 0) {
     return (
-      <div className="text-zinc-600 text-sm italic">No translations yet</div>
+      <div className="text-zinc-600 text-sm">لا توجد ترجمات بعد</div>
     );
   }
   return (
@@ -17,7 +17,7 @@ export function HistoryList({ items, onReplay }: Props) {
         <li key={`${i}-${item}`}>
           <button
             onClick={() => onReplay(item)}
-            className="w-full text-left px-3 py-2 rounded-lg text-zinc-300 hover:bg-zinc-800 transition-colors"
+            className="w-full text-right px-3 py-2 rounded-lg text-zinc-200 hover:bg-zinc-900 hover:text-[#00C460] transition-colors border border-transparent hover:border-zinc-800"
           >
             {item}
           </button>

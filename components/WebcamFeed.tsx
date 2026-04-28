@@ -42,7 +42,7 @@ export const WebcamFeed = forwardRef<WebcamFeedHandle, Props>(
             setReady(true);
           }
         } catch {
-          const msg = 'Allow camera access to use SignSpeak';
+          const msg = 'يرجى السماح بالوصول إلى الكاميرا';
           setError(msg);
           onError?.(msg);
         }
@@ -56,7 +56,7 @@ export const WebcamFeed = forwardRef<WebcamFeedHandle, Props>(
     }, [onError]);
 
     return (
-      <div className="relative w-full max-w-2xl aspect-video bg-zinc-900 rounded-2xl overflow-hidden border border-zinc-800">
+      <div className="relative w-full max-w-2xl aspect-video bg-zinc-900 rounded-2xl overflow-hidden border border-zinc-800 ring-1 ring-[#00843D]/20">
         {error ? (
           <div className="absolute inset-0 flex items-center justify-center text-zinc-300 p-6 text-center">
             {error}
@@ -64,14 +64,14 @@ export const WebcamFeed = forwardRef<WebcamFeedHandle, Props>(
         ) : (
           <video
             ref={videoRef}
-            className="w-full h-full object-cover"
+            className="w-full h-full object-cover scale-x-[-1]"
             muted
             playsInline
           />
         )}
         {!ready && !error && (
           <div className="absolute inset-0 flex items-center justify-center text-zinc-500 text-sm">
-            Starting camera…
+            ...جاري تشغيل الكاميرا
           </div>
         )}
       </div>
