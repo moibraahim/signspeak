@@ -1,36 +1,35 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# SignSpeak
 
-## Getting Started
+AI sign-language translator built for a school project. Runs entirely in the browser; no backend.
 
-First, run the development server:
+## How it works
 
-```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
-```
+1. Webcam captures a short clip when you press the button (or hold spacebar).
+2. Frames are sent to Google Gemini's vision API with an interpreter-style prompt.
+3. The translation appears on screen and is spoken aloud via the browser's speech synthesis.
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+## Setup
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+1. `npm install`
+2. `npm run dev`
+3. Open http://localhost:3000 (or whichever port Next.js prints — sometimes 3001 if 3000 is taken).
+4. Get a free Gemini API key at https://aistudio.google.com/apikey
+5. Paste it into the settings panel that opens on first load.
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+## Tips for the demo
 
-## Learn More
+- Stand with even lighting and a plain background.
+- Hold each sign for the full ~2 seconds while pressing the button.
+- Try: wave, thumbs up, peace sign, OK sign, "I love you" hand.
+- If it says "🤔 not sure", try again with the sign held more clearly.
+- Toggle "Auto-translate" for the magic effect (uses more API quota).
 
-To learn more about Next.js, take a look at the following resources:
+## Stack
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+- Next.js (App Router) + TypeScript
+- Tailwind CSS v4
+- Google Gemini 2.0 Flash (vision)
+- Web Speech API (text-to-speech)
+- `getUserMedia` for the webcam
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
-
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+No backend, no database, no deployment required for the demo.
