@@ -6,7 +6,6 @@ import { getVoices, onVoicesChanged } from '@/lib/speech';
 type Props = {
   open: boolean;
   onClose: () => void;
-  onApiKeyChange: (key: string) => void;
   onVoiceChange: (name: string) => void;
   onRateChange: (rate: number) => void;
   onModelChange: (model: string) => void;
@@ -15,19 +14,16 @@ type Props = {
 export function SettingsPanel({
   open,
   onClose,
-  onApiKeyChange,
   onVoiceChange,
   onRateChange,
   onModelChange,
 }: Props) {
-  const [apiKey, setApiKey] = useState('');
   const [voice, setVoice] = useState('');
   const [rate, setRate] = useState(1);
   const [model, setModel] = useState('gemini-2.0-flash');
   const [voices, setVoices] = useState<SpeechSynthesisVoice[]>([]);
 
   useEffect(() => {
-    setApiKey(storage.getApiKey());
     setVoice(storage.getVoice());
     setRate(storage.getRate());
     setModel(storage.getModel());
@@ -48,30 +44,6 @@ export function SettingsPanel({
         onClick={(e) => e.stopPropagation()}
       >
         <h2 className="text-xl font-semibold text-white">Settings</h2>
-
-        <label className="block">
-          <span className="text-sm text-zinc-400">Gemini API Key</span>
-          <input
-            type="password"
-            value={apiKey}
-            onChange={(e) => {
-              const v = e.target.value;
-              setApiKey(v);
-              storage.setApiKey(v);
-              onApiKeyChange(v);
-            }}
-            placeholder="paste your key from aistudio.google.com"
-            className="mt-1 w-full px-3 py-2 bg-zinc-800 text-white rounded-lg border border-zinc-700 focus:border-emerald-500 outline-none"
-          />
-          <a
-            href="https://aistudio.google.com/apikey"
-            target="_blank"
-            rel="noreferrer"
-            className="text-xs text-emerald-400 hover:underline"
-          >
-            Get a free key →
-          </a>
-        </label>
 
         <label className="block">
           <span className="text-sm text-zinc-400">Voice</span>

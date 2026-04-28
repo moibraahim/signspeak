@@ -11,10 +11,12 @@ AI sign-language translator built for a school project. Runs entirely in the bro
 ## Setup
 
 1. `npm install`
-2. `npm run dev`
-3. Open http://localhost:3000 (or whichever port Next.js prints — sometimes 3001 if 3000 is taken).
-4. Get a free Gemini API key at https://aistudio.google.com/apikey
-5. Paste it into the settings panel that opens on first load.
+2. Get a free Gemini API key at https://aistudio.google.com/apikey
+3. Open `.env.local` and paste the key after `NEXT_PUBLIC_GEMINI_API_KEY=` (no quotes, no spaces).
+4. `npm run dev`
+5. Open http://localhost:3000 (or whichever port Next.js prints — sometimes 3001 if 3000 is taken).
+
+If you change `.env.local` later, restart the dev server (Ctrl+C then `npm run dev` again) for it to pick up the new value.
 
 ## Tips for the demo
 

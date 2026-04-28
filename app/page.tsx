@@ -12,7 +12,7 @@ import { storage } from '@/lib/storage';
 
 export default function Home() {
   const webcamRef = useRef<WebcamFeedHandle>(null);
-  const [apiKey, setApiKey] = useState('');
+  const apiKey = process.env.NEXT_PUBLIC_GEMINI_API_KEY ?? '';
   const [voice, setVoice] = useState('');
   const [rate, setRate] = useState(1);
   const [model, setModel] = useState('gemini-2.0-flash');
@@ -25,12 +25,9 @@ export default function Home() {
   const inFlight = useRef(false);
 
   useEffect(() => {
-    const k = storage.getApiKey();
-    setApiKey(k);
     setVoice(storage.getVoice());
     setRate(storage.getRate());
     setModel(storage.getModel());
-    if (!k) setSettingsOpen(true);
   }, []);
 
   const showError = useCallback((msg: string) => {
@@ -54,8 +51,7 @@ export default function Home() {
       return;
     }
     if (!apiKey) {
-      setSettingsOpen(true);
-      showError('Add your Gemini API key in settings');
+      showError('Set NEXT_PUBLIC_GEMINI_API_KEY in .env.local and restart the dev server');
       return;
     }
     inFlight.current = true;
@@ -143,7 +139,6 @@ export default function Home() {
       <SettingsPanel
         open={settingsOpen}
         onClose={() => setSettingsOpen(false)}
-        onApiKeyChange={setApiKey}
         onVoiceChange={setVoice}
         onRateChange={setRate}
         onModelChange={setModel}
